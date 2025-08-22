@@ -1,8 +1,43 @@
-# Welcome to your Expo app 👋
+# DeepTap Demo App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is a comprehensive demo app that demonstrates the DeepTap deep linking service integration with React Native and Expo.
 
-## Get started
+## Features
+
+- **Single Screen Demo**: Clean, focused interface for testing deep links
+- **Multiple Test Scenarios**: Various deep link configurations for different use cases
+- **Real-time Deep Link Detection**: Shows incoming deep links with parsed parameters
+- **Custom URL Schemes**: Support for both HTTPS and custom scheme URLs
+- **QR Code Examples**: Ready-to-use URLs for QR code generation
+- **Cross-platform Support**: Works on iOS, Android, and Web
+
+## DeepTap Configuration
+
+The app is configured to work with DeepTap using:
+- **Host**: `example.deeptap.io`
+- **App Scheme**: `deeptapexpoexample`
+- **iOS Associated Domains**: `applinks:example.deeptap.io`
+- **Android Intent Filters**: Configured for `https://example.deeptap.io`
+
+## Test Scenarios
+
+### HTTPS Deep Links
+- **Test Page**: `https://example.deeptap.io/test/123` (matches DeepTap config)
+- **Dynamic Test**: `https://example.deeptap.io/test/456` (any ID works)
+
+### Custom URL Schemes
+- **Test**: `deeptapexpoexample://test/123`
+- **Product**: `deeptapexpoexample://product/123`
+- **User**: `deeptapexpoexample://user/456`
+
+### QR Code Examples
+The app includes example URLs that can be converted to QR codes in the DeepTap dashboard:
+- Test page deep links
+- Product page deep links
+- User profile deep links
+- Settings deep links
+
+## Getting Started
 
 1. Install dependencies
 
@@ -10,41 +45,91 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Start the development server
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Open the app on your device or simulator
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Testing Deep Links
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Method 1: Using the App
+- Use the test buttons in the app to trigger different deep link scenarios
+- The app will show a confirmation dialog before opening each link
 
-## Get a fresh project
+### Method 2: Manual Testing
+- Open any of the configured URLs in a browser or messaging app
+- Examples:
+  - `https://example.deeptap.io/test/123`
+  - `deeptapexpoexample://test/123`
 
-When you're ready, run:
+### Method 3: QR Codes
+- Use the example URLs in the DeepTap dashboard to generate QR codes
+- Scan the QR codes with your device camera
 
+### Method 4: Expo CLI
 ```bash
-npm run reset-project
+npx expo start --tunnel
+```
+Then use the provided URL to test deep links.
+
+## Project Structure
+
+```
+├── app/
+│   ├── index.tsx          # Main demo screen
+│   ├── _layout.tsx        # Root layout configuration
+│   ├── +not-found.tsx     # 404 screen
+│   └── test/
+│       └── [id].tsx       # Dynamic test page
+├── components/
+│   ├── ThemedText.tsx     # Styled text component
+│   └── ThemedView.tsx     # Styled view component
+├── constants/
+│   ├── Colors.ts          # Color definitions
+│   └── DeepTapConfig.ts   # DeepTap configuration
+├── hooks/
+│   └── useColorScheme.ts  # Theme hook
+└── app.json              # Expo configuration
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## DeepTap Integration
 
-## Learn more
+### Configuration Files
+- `app.json`: Contains the deep link configuration for iOS and Android
+- `constants/DeepTapConfig.ts`: Contains example scenarios and URLs
 
-To learn more about developing your project with Expo, look at the following resources:
+### Key Configuration Points
+1. **iOS Associated Domains**: Configured in `app.json` for Universal Links
+2. **Android Intent Filters**: Set up for App Links verification
+3. **URL Scheme**: Custom scheme for direct app opening
+4. **Host Configuration**: Points to `example.deeptap.io`
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Development
 
-## Join the community
+### Adding New Test Scenarios
+1. Add new scenarios to `constants/DeepTapConfig.ts`
+2. Add corresponding test buttons in `app/index.tsx`
+3. Update the UI to handle new parameters
 
-Join our community of developers creating universal apps.
+### Customizing the Host
+1. Update `DeepTapConfig.host` in `constants/DeepTapConfig.ts`
+2. Update `app.json` iOS associated domains
+3. Update `app.json` Android intent filters
+4. Update all example URLs in the configuration
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Learn More
+
+- [Expo documentation](https://docs.expo.dev/): Learn fundamentals and advanced topics
+- [Expo Router documentation](https://docs.expo.dev/router/introduction/): File-based routing
+- [Deep linking guide](https://docs.expo.dev/guides/linking/): Deep linking in Expo apps
+- [DeepTap documentation](https://deeptap.io/docs): DeepTap service documentation
+
+## Support
+
+For issues related to:
+- **Expo/React Native**: Check the [Expo documentation](https://docs.expo.dev/)
+- **DeepTap Service**: Contact DeepTap support or check their documentation
+- **This Demo**: Open an issue in the project repository
